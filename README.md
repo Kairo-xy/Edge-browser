@@ -138,3 +138,8 @@ Eddy has no advertising, analytics or telemetry. The full text is in [PRIVACY.md
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+
+## Liquid Glass
+
+The new-tab search surface uses [Backdrop](https://github.com/Kyant0/AndroidLiquidGlass) by Kyant (`io.github.kyant0:backdrop:2.0.1`), an Apache-2.0 licensed Compose Liquid Glass rendering library.
