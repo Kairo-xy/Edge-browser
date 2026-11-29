@@ -54,12 +54,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.eddy.browser.browser.BrowserViewModel
 import app.eddy.browser.browser.Screen
@@ -87,10 +94,11 @@ fun HomeScreen(
 ) {
     var editing by remember { mutableStateOf<Shortcut?>(null) }
     val compact = settings.homeDensity == HomeDensity.COMPACT
+    val glassBackdrop = rememberLayerBackdrop()
 
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
       Box(Modifier.fillMaxSize()) {
-        if (settings.homeShowBackground) AmbientShapes()
+        if (settings.homeShowBackground) Box(Modifier.fillMaxSize().layerBackdrop(glassBackdrop)) { AmbientShapes() }
         BoxWithConstraints(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.TopCenter) {
             val columns = settings.homeColumns.takeIf { it > 0 } ?: if (maxWidth >= 600.dp) 6 else 4
             Column(
@@ -105,7 +113,7 @@ fun HomeScreen(
                 }
                 if (settings.homeShowSearch) {
                     HomeSearchBar(
-                        settings, incognito, vm::startEditing,
+                        settings, incognito, glassBackdrop, vm::startEditing,
                         onPickEngine = { id -> vm.launchSettings { it.copy(searchEngineId = id) } },
                         modifier = Modifier.entrance(1),
                     )
@@ -184,6 +192,7 @@ private fun Wordmark(incognito: Boolean, modifier: Modifier = Modifier) {
 private fun HomeSearchBar(
     settings: Settings,
     incognito: Boolean,
+    backdrop: com.kyant.backdrop.Backdrop,
     onClick: () -> Unit,
     onPickEngine: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -191,10 +200,19 @@ private fun HomeSearchBar(
     var picking by remember { mutableStateOf(false) }
     Surface(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp),
+        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp).drawBackdrop(
+            backdrop = backdrop,
+            shape = { RoundedCornerShape(32.dp) },
+            effects = {
+                vibrancy()
+                blur(4.dp.toPx())
+                lens(14.dp.toPx(), 28.dp.toPx())
+            },
+            onDrawSurface = { drawRect(Color.White.copy(alpha = 0.10f)) },
+        ),
         shape = RoundedCornerShape(32.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        tonalElevation = 1.dp,
+        color = Color.Transparent,
+        tonalElevation = 0.dp,
     ) {
         Row(Modifier.padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(if (incognito) Icons.Rounded.VisibilityOff else Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.primary)
