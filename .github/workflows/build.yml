@@ -7,7 +7,7 @@ on:
   pull_request:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-${{ github.ref }}
@@ -78,6 +78,8 @@ jobs:
   release:
     name: Publish latest release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     needs: [build, instrumentation]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     steps:
