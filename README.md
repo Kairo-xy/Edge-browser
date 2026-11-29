@@ -1,6 +1,6 @@
 <p align="center"><img src="logo.png" alt="Eddy logo" width="112"></p>
 
-# Eddy
+# Edge Browser
 
 <p align="center"><a href="https://discord.gg/Q5NXwwwDph"><img src="https://img.shields.io/badge/Discord-Join%20chat-5865F2?logo=discord&logoColor=white" alt="Join the Eddy Discord"></a></p>
 
