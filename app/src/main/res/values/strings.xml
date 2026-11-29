@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name" translatable="false">Eddy</string>
+    <string name="app_name" translatable="false">Edge Browser</string>
     <string name="channel_downloads_active">Active downloads</string>
     <string name="channel_downloads_done">Finished downloads</string>
     <string name="download_complete">Download complete</string>
     <string name="open">Open</string>
     <string name="download_failed">Download failed</string>
     <string name="channel_media">Media playback</string>
-    <string name="media_playing">Playing in Eddy</string>
+    <string name="media_playing">Playing in Edge Browser</string>
     <string name="media_pause">Pause</string>
     <plurals name="downloading_count">
         <item quantity="one">Downloading %d file</item>
