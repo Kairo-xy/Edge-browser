@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons)
+    implementation("io.github.kyant0:backdrop:2.0.1")
     implementation(libs.kotlinx.coroutines.android)
     testImplementation(libs.junit)
     androidTestImplementation("androidx.test:runner:1.7.0")
