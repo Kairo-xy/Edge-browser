@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Eddy"
+rootProject.name = "Edge Browser"
 include(":app")
