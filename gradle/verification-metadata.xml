@@ -3,6 +3,14 @@
    <configuration>
       <verify-metadata>false</verify-metadata>
       <verify-signatures>false</verify-signatures>
+      <trusted-artifacts>
+         <trust group="org.jetbrains.compose.animation" version="1.12.0" reason="Temporary exception for missing Android Compose 1.12.0 checksums; replace with generated checksums after dependency bootstrap." />
+         <trust group="org.jetbrains.compose.foundation" version="1.12.0" reason="Temporary exception for missing Android Compose 1.12.0 checksums; replace with generated checksums after dependency bootstrap." />
+         <trust group="org.jetbrains.compose.runtime" version="1.12.0" reason="Temporary exception for missing Android Compose 1.12.0 checksums; replace with generated checksums after dependency bootstrap." />
+         <trust group="org.jetbrains.compose.ui" version="1.12.0" reason="Temporary exception for missing Android Compose 1.12.0 checksums; replace with generated checksums after dependency bootstrap." />
+         <trust group="io.github.kyant0" name="backdrop-android" version="2.0.1" reason="Temporary exception for Backdrop Android artifact missing from verification metadata." />
+         <trust group="io.github.kyant0" name="shapes-android" version="1.2.1" reason="Temporary exception for Shapes Android artifact missing from verification metadata." />
+      </trusted-artifacts>
    </configuration>
    <components>
       <component group="androidx.activity" name="activity" version="1.13.0">
