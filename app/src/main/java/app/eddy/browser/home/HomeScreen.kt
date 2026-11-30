@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -54,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -99,6 +101,7 @@ fun HomeScreen(
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
       Box(Modifier.fillMaxSize()) {
         if (settings.homeShowBackground) Box(Modifier.fillMaxSize().layerBackdrop(glassBackdrop)) { AmbientShapes() }
+        HomeWaves(Modifier.align(Alignment.BottomCenter))
         BoxWithConstraints(Modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.TopCenter) {
             val columns = settings.homeColumns.takeIf { it > 0 } ?: if (maxWidth >= 600.dp) 6 else 4
             Column(
@@ -326,6 +329,42 @@ private fun IncognitoNote(isolated: Boolean, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+/** Soft layered wave accent at the bottom of the new-tab page. */
+@Composable
+private fun HomeWaves(modifier: Modifier = Modifier) {
+    val primary = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.34f)
+    val secondary = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.25f)
+    val surface = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.20f)
+    Canvas(modifier.fillMaxWidth().height(190.dp)) {
+        val w = size.width
+        val h = size.height
+        val wave1 = Path().apply {
+            moveTo(0f, h * 0.46f)
+            cubicTo(w * 0.25f, h * 0.18f, w * 0.52f, h * 0.72f, w, h * 0.30f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        val wave2 = Path().apply {
+            moveTo(0f, h * 0.62f)
+            cubicTo(w * 0.28f, h * 0.38f, w * 0.65f, h * 0.84f, w, h * 0.50f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        val wave3 = Path().apply {
+            moveTo(0f, h * 0.78f)
+            cubicTo(w * 0.34f, h * 0.58f, w * 0.70f, h * 0.92f, w, h * 0.70f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        drawPath(wave1, primary)
+        drawPath(wave2, secondary)
+        drawPath(wave3, surface)
     }
 }
 
