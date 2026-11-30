@@ -104,7 +104,7 @@ fun HomeScreen(
             Column(
                 Modifier.widthIn(max = Dimens.screenMaxWidth).fillMaxSize().verticalScroll(rememberScrollState())
                     .padding(horizontal = Dimens.gutterLarge),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                horizontalAlignment = Alignment.Start,
             ) {
                 Spacer(Modifier.height(if (compact) 40.dp else 72.dp))
                 if (settings.homeShowTitle || incognito) {
@@ -177,11 +177,11 @@ fun HomeScreen(
 
 @Composable
 private fun Wordmark(incognito: Boolean, modifier: Modifier = Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier, horizontalAlignment = Alignment.Start) {
         Text(
             if (incognito) str(R.string.incognito_2) else str(R.string.app_name),
             style = MaterialTheme.typography.displayMedium,
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Start,
             color = if (incognito) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,
         )
